@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ReferenceLine, Area, AreaChart } from "recharts"
+import { ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, ReferenceLine, Area, AreaChart } from "recharts"
 import { ProductConfig } from "@/lib/types"
 
 interface PayoffChartProps {
@@ -47,9 +47,12 @@ export function PayoffChart({ config }: PayoffChartProps) {
   }, [config])
 
   return (
-    <div className="w-full h-[300px] mt-4">
+    <div className="w-full h-[320px] mt-4">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+        <AreaChart 
+          data={data} 
+          margin={{ top: 20, right: 30, left: 10, bottom: 25 }}
+        >
           <defs>
             <linearGradient id="colorPayoff" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
@@ -59,19 +62,21 @@ export function PayoffChart({ config }: PayoffChartProps) {
           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted-foreground))" opacity={0.1} />
           <XAxis 
             dataKey="price" 
-            label={{ value: 'Underlying Price (%)', position: 'insideBottom', offset: -5 }} 
-            tick={{ fontSize: 12 }}
+            label={{ value: 'Underlying Price (%)', position: 'bottom', offset: 10, fontSize: 10, fontWeight: 700 }} 
+            tick={{ fontSize: 10 }}
+            padding={{ left: 10, right: 10 }}
           />
           <YAxis 
-            label={{ value: 'Return (%)', angle: -90, position: 'insideLeft' }} 
-            tick={{ fontSize: 12 }}
+            label={{ value: 'Return (%)', angle: -90, position: 'insideLeft', offset: 0, fontSize: 10, fontWeight: 700 }} 
+            tick={{ fontSize: 10 }}
+            width={40}
           />
           <Tooltip 
             contentStyle={{ backgroundColor: 'white', borderRadius: '8px', border: '1px solid #e2e8f0' }}
             formatter={(value: number) => [`${value}%`, 'Return']}
             labelFormatter={(label: number) => `Price: ${label}%`}
           />
-          <ReferenceLine x={config.barrierKI} stroke="red" strokeDasharray="3 3" label={{ position: 'top', value: 'Barrier', fill: 'red', fontSize: 10 }} />
+          <ReferenceLine x={config.barrierKI} stroke="red" strokeDasharray="3 3" label={{ position: 'top', value: 'Barrier', fill: 'red', fontSize: 10, fontWeight: 700 }} />
           <ReferenceLine y={0} stroke="hsl(var(--foreground))" strokeWidth={1} />
           <Area 
             type="monotone" 
@@ -80,6 +85,7 @@ export function PayoffChart({ config }: PayoffChartProps) {
             fillOpacity={1} 
             fill="url(#colorPayoff)" 
             strokeWidth={2}
+            animationDuration={500}
           />
         </AreaChart>
       </ResponsiveContainer>

@@ -112,9 +112,6 @@ export default function Home() {
             </div>
             <h1 className="text-2xl font-black tracking-tight">StructPro</h1>
           </div>
-          <p className="hidden md:block text-primary-foreground/70 font-medium text-sm">
-            FinIQ Orchestrator Simulator
-          </p>
           <div className="flex items-center gap-4">
             <div className="h-8 w-8 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center font-bold text-xs">
               JD
