@@ -4,31 +4,31 @@
     {
       "id": "hero-fintech",
       "description": "Modern fintech dashboard and wealth management visual",
-      "imageUrl": "https://picsum.photos/seed/wealth7/1200/600",
+      "imageUrl": "https://picsum.photos/seed/wealth99/1200/600",
       "imageHint": "fintech dashboard"
     },
     {
       "id": "india-finance",
       "description": "Indian stock market and growth visualization",
-      "imageUrl": "https://picsum.photos/seed/mumbai/800/400",
+      "imageUrl": "https://picsum.photos/seed/mumbai88/800/400",
       "imageHint": "stock market"
     },
     {
       "id": "fact-sheet-preview",
       "description": "Structured product key fact sheet document preview",
-      "imageUrl": "https://picsum.photos/seed/finance1/400/600",
+      "imageUrl": "https://picsum.photos/seed/financeDoc/400/600",
       "imageHint": "finance document"
     },
     {
       "id": "wealth-management",
       "description": "Wealth management portfolio review",
-      "imageUrl": "https://picsum.photos/seed/wealth2/800/500",
+      "imageUrl": "https://picsum.photos/seed/wealthAdmin/800/500",
       "imageHint": "wealth management"
     },
     {
       "id": "analytics-view",
       "description": "Professional financial analytics and charts",
-      "imageUrl": "https://picsum.photos/seed/data4/800/500",
+      "imageUrl": "https://picsum.photos/seed/dataCharts/800/500",
       "imageHint": "financial data"
     }
   ]

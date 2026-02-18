@@ -7,7 +7,7 @@ import { PreviewPanel } from "@/components/configurator/PreviewPanel"
 import { RecentConfigs } from "@/components/configurator/RecentConfigs"
 import { UCPBuilder } from "@/components/ucp/UCPBuilder"
 import { ProductConfig, CalculationResult } from "@/lib/types"
-import { Layers, Zap, PenTool, TrendingUp, ShieldCheck, ArrowRight, IndianRupee } from "lucide-react"
+import { Layers, Zap, PenTool, TrendingUp, ShieldCheck, ArrowRight, IndianRupee, BarChart3 } from "lucide-react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
@@ -37,6 +37,7 @@ export default function Home() {
 
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-fintech")
   const indiaImage = PlaceHolderImages.find(img => img.id === "india-finance")
+  const analyticsImage = PlaceHolderImages.find(img => img.id === "analytics-view")
 
   useEffect(() => {
     const stored = localStorage.getItem("structpro_history")
@@ -142,7 +143,7 @@ export default function Home() {
         <section className="container mx-auto px-6 py-20 lg:py-32 grid lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8">
             <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest">
-              <IndianRupee className="w-3 h-3" /> localizing for Indian Wealth Managers
+              <IndianRupee className="w-3 h-3" /> Localizing for Indian Wealth Managers
             </div>
             <h1 className="text-6xl lg:text-7xl font-black text-primary leading-[1.05] tracking-tight">
               Orchestrate the <span className="text-accent underline decoration-blue-200">Future</span> of Structured Wealth.
@@ -244,6 +245,38 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Analytics Section */}
+        <section className="bg-zinc-50 py-24 border-y">
+          <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+            <div className="order-2 lg:order-1 space-y-6">
+              <h2 className="text-5xl font-black text-primary">Deep Analytics. <br/>Better Decisions.</h2>
+              <p className="text-lg text-muted-foreground">
+                Our platform integrates real-time Nifty 50 data and historical volatility to provide highly accurate simulations for your structured product portfolio.
+              </p>
+              <div className="flex items-center gap-4 bg-white p-4 rounded-xl border">
+                <BarChart3 className="w-10 h-10 text-primary" />
+                <div>
+                  <p className="font-bold">Institutional Portfolio Review</p>
+                  <p className="text-xs text-muted-foreground">Visualizing ₹100Cr+ managed assets</p>
+                </div>
+              </div>
+            </div>
+            <div className="order-1 lg:order-2 relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-muted">
+              {analyticsImage ? (
+                <Image 
+                  src={analyticsImage.imageUrl} 
+                  alt={analyticsImage.description} 
+                  fill 
+                  className="object-cover"
+                  data-ai-hint={analyticsImage.imageHint}
+                />
+              ) : (
+                <div className="w-full h-full bg-zinc-200 animate-pulse" />
+              )}
             </div>
           </div>
         </section>
