@@ -1,7 +1,7 @@
 
 "use client"
 
-import React, { useState, useEffect, useMemo } from "react"
+import React, { useState, useEffect, useMemo, useRef } from "react"
 import { ConfigPanel } from "@/components/configurator/ConfigPanel"
 import { PreviewPanel } from "@/components/configurator/PreviewPanel"
 import { RecentConfigs } from "@/components/configurator/RecentConfigs"
@@ -30,6 +30,11 @@ export default function Home() {
   const [history, setHistory] = useState<ProductConfig[]>([])
   const [isCalculating, setIsCalculating] = useState(false)
 
+  // Refs for navigation
+  const solutionsRef = useRef<HTMLElement>(null)
+  const indiaMarketRef = useRef<HTMLElement>(null)
+  const ucpLogicRef = useRef<HTMLElement>(null)
+
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-fintech")
   const indiaImage = PlaceHolderImages.find(img => img.id === "india-finance")
 
@@ -43,6 +48,10 @@ export default function Home() {
       }
     }
   }, [])
+
+  const scrollToSection = (ref: React.RefObject<HTMLElement | null>) => {
+    ref.current?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   const calculationResult = useMemo<CalculationResult>(() => {
     const { productType, couponRate, barrierKI, notionalAmount, tenor } = currentConfig
@@ -113,7 +122,7 @@ export default function Home() {
     return (
       <div className="min-h-screen bg-white">
         {/* Navigation */}
-        <nav className="container mx-auto px-6 py-6 flex justify-between items-center">
+        <nav className="container mx-auto px-6 py-6 flex justify-between items-center sticky top-0 bg-white/80 backdrop-blur-md z-50">
           <div className="flex items-center gap-2">
             <div className="bg-primary p-1.5 rounded-lg">
               <Layers className="w-6 h-6 text-white" />
@@ -121,9 +130,9 @@ export default function Home() {
             <span className="text-2xl font-black tracking-tighter text-primary">StructPro</span>
           </div>
           <div className="hidden md:flex items-center gap-8 text-sm font-bold text-muted-foreground uppercase tracking-wider">
-            <span className="cursor-pointer hover:text-primary transition-colors">Solutions</span>
-            <span className="cursor-pointer hover:text-primary transition-colors">Indian Market</span>
-            <span className="cursor-pointer hover:text-primary transition-colors">UCP Logic</span>
+            <span onClick={() => scrollToSection(solutionsRef)} className="cursor-pointer hover:text-primary transition-colors">Solutions</span>
+            <span onClick={() => scrollToSection(indiaMarketRef)} className="cursor-pointer hover:text-primary transition-colors">Indian Market</span>
+            <span onClick={() => scrollToSection(ucpLogicRef)} className="cursor-pointer hover:text-primary transition-colors">UCP Logic</span>
             <Button onClick={() => setShowApp(true)} className="bg-primary hover:bg-primary/90 rounded-full px-6">
               Launch App
             </Button>
@@ -152,14 +161,17 @@ export default function Home() {
             </div>
           </div>
           <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-muted/20">
-            {heroImage && (
+            {heroImage ? (
               <Image 
                 src={heroImage.imageUrl} 
                 alt={heroImage.description} 
                 fill 
                 className="object-cover"
                 data-ai-hint={heroImage.imageHint}
+                priority
               />
+            ) : (
+              <div className="w-full h-full bg-muted animate-pulse" />
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur p-6 rounded-2xl shadow-lg border border-white/50">
@@ -177,7 +189,7 @@ export default function Home() {
         </section>
 
         {/* Features Section */}
-        <section className="bg-zinc-50 py-24 border-y">
+        <section ref={solutionsRef} className="bg-zinc-50 py-24 border-y scroll-mt-24">
           <div className="container mx-auto px-6">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <h2 className="text-4xl font-black text-primary mb-4">Precision-Engineered for the Indian Market</h2>
@@ -202,10 +214,10 @@ export default function Home() {
         </section>
 
         {/* Detailed context section */}
-        <section className="container mx-auto px-6 py-24">
+        <section ref={indiaMarketRef} className="container mx-auto px-6 py-24 scroll-mt-24">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <div className="relative aspect-square rounded-3xl overflow-hidden">
-               {indiaImage && (
+            <div className="relative aspect-square rounded-3xl overflow-hidden shadow-xl">
+               {indiaImage ? (
                  <Image 
                    src={indiaImage.imageUrl} 
                    alt={indiaImage.description} 
@@ -213,6 +225,8 @@ export default function Home() {
                    className="object-cover"
                    data-ai-hint={indiaImage.imageHint}
                  />
+               ) : (
+                 <div className="w-full h-full bg-muted animate-pulse" />
                )}
                <div className="absolute inset-0 bg-blue-900/10" />
             </div>
@@ -234,7 +248,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <div className="pt-6">
+              <div ref={ucpLogicRef} className="pt-6 scroll-mt-24">
                 <Button onClick={() => setShowApp(true)} className="h-14 px-8 font-bold text-lg rounded-xl">
                   Explore the Toolkit
                 </Button>
