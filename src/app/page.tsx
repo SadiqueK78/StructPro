@@ -1,12 +1,13 @@
-
 "use client"
 
 import React, { useState, useEffect, useMemo } from "react"
 import { ConfigPanel } from "@/components/configurator/ConfigPanel"
 import { PreviewPanel } from "@/components/configurator/PreviewPanel"
 import { RecentConfigs } from "@/components/configurator/RecentConfigs"
+import { UCPBuilder } from "@/components/ucp/UCPBuilder"
 import { ProductConfig, CalculationResult } from "@/lib/types"
-import { Layers } from "lucide-react"
+import { Layers, Zap, PenTool } from "lucide-react"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 // Use a fixed timestamp for the initial server render to avoid hydration mismatch
 const DEFAULT_CONFIG: ProductConfig = {
@@ -56,7 +57,7 @@ export default function Home() {
       scenarios = [
         { name: "Price > Strike", payout: notionalAmount * 1.1, return: 10, status: 'favorable' as const },
         { name: "Price < Strike", payout: notionalAmount, return: 0, status: 'neutral' as const },
-        { name: "Knock-out", payout: notionalAmount * 1.05, return: 5, status: 'favorable' as const }
+        { name: "Knock-out", payout: notionalAmount * (1 + discount / 100), return: discount, status: 'favorable' as const }
       ]
       estimatedPayout = notionalAmount * (1 + discount / 100)
     } else if (productType === "Fixed-Coupon Note (FCN)") {
@@ -102,7 +103,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-accent/30 selection:text-primary">
+    <div className="min-h-screen bg-background text-foreground selection:bg-accent/30 selection:text-primary" suppressHydrationWarning>
       <header className="bg-primary text-primary-foreground border-b border-primary/20 sticky top-0 z-50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -112,7 +113,7 @@ export default function Home() {
             <h1 className="text-2xl font-black tracking-tight">StructPro</h1>
           </div>
           <p className="hidden md:block text-primary-foreground/70 font-medium text-sm">
-            Professional Financial Product Modeler
+            FinIQ Orchestrator Simulator
           </p>
           <div className="flex items-center gap-4">
             <div className="h-8 w-8 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center font-bold text-xs">
@@ -123,30 +124,51 @@ export default function Home() {
       </header>
 
       <main className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
-          <section className="lg:col-span-4 lg:sticky lg:top-24 z-10">
-            <ConfigPanel 
-              config={currentConfig} 
-              onUpdate={setCurrentConfig} 
-              onGenerate={handleGenerate}
-            />
-          </section>
+        <Tabs defaultValue="configurator" className="w-full">
+          <div className="flex justify-center mb-8">
+            <TabsList className="grid w-full max-w-md grid-cols-2 h-12 p-1 bg-muted/50 rounded-xl">
+              <TabsTrigger value="configurator" className="rounded-lg gap-2 data-[state=active]:bg-white data-[state=active]:shadow-sm">
+                <PenTool className="w-4 h-4" />
+                Simple Configurator
+              </TabsTrigger>
+              <TabsTrigger value="builder" className="rounded-lg gap-2 data-[state=active]:bg-white data-[state=active]:shadow-sm">
+                <Zap className="w-4 h-4 text-yellow-500" />
+                UCP Builder
+              </TabsTrigger>
+            </TabsList>
+          </div>
 
-          <section className="lg:col-span-8 relative">
-            <PreviewPanel 
-              config={currentConfig} 
-              result={calculationResult}
-              isLoading={isCalculating}
-            />
-          </section>
-        </div>
+          <TabsContent value="configurator">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
+              <section className="lg:col-span-4 lg:sticky lg:top-24 z-10">
+                <ConfigPanel 
+                  config={currentConfig} 
+                  onUpdate={setCurrentConfig} 
+                  onGenerate={handleGenerate}
+                />
+              </section>
 
-        <section className="mt-12">
-          <RecentConfigs 
-            configs={history} 
-            onSelect={(config) => setCurrentConfig(config)} 
-          />
-        </section>
+              <section className="lg:col-span-8 relative">
+                <PreviewPanel 
+                  config={currentConfig} 
+                  result={calculationResult}
+                  isLoading={isCalculating}
+                />
+              </section>
+            </div>
+
+            <section className="mt-12">
+              <RecentConfigs 
+                configs={history} 
+                onSelect={(config) => setCurrentConfig(config)} 
+              />
+            </section>
+          </TabsContent>
+
+          <TabsContent value="builder">
+            <UCPBuilder />
+          </TabsContent>
+        </Tabs>
       </main>
 
       <footer className="mt-20 border-t bg-white py-12">
@@ -156,7 +178,7 @@ export default function Home() {
             <span className="font-bold text-muted-foreground">StructPro</span>
           </div>
           <p className="text-sm text-muted-foreground max-w-md mx-auto">
-            A professional suite for investment professionals to structure, price, and visualize complex financial instruments with ease.
+            Demonstrating FinIQ's professional suite for investment banks to structure and orchestrate complex financial instruments.
           </p>
           <div className="mt-6 flex justify-center gap-6 text-xs font-semibold text-muted-foreground/60 uppercase tracking-widest">
             <span>© 2024 StructPro Solutions</span>
