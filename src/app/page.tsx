@@ -273,7 +273,7 @@ export default function Home() {
               <span className="hover:text-white cursor-pointer">Contact</span>
             </div>
             <div className="mt-16 text-xs text-zinc-700">
-              © 2024 StructPro Solutions India Pvt. Ltd. All rights reserved.
+              © 2026 StructPro Solutions India Pvt. Ltd. All rights reserved.
             </div>
           </div>
         </footer>
@@ -357,7 +357,7 @@ export default function Home() {
             <span className="font-bold text-muted-foreground">StructPro</span>
           </div>
           <div className="mt-6 flex justify-center gap-6 text-xs font-semibold text-muted-foreground/60 uppercase tracking-widest">
-            <span>© 2024 StructPro Solutions</span>
+            <span>© 2026 StructPro Solutions</span>
             <span className="cursor-pointer hover:text-primary transition-colors">Compliance</span>
             <span className="cursor-pointer hover:text-primary transition-colors">Privacy</span>
           </div>

@@ -18,6 +18,18 @@
       "description": "Structured product key fact sheet document preview",
       "imageUrl": "https://picsum.photos/seed/finance1/400/600",
       "imageHint": "finance document"
+    },
+    {
+      "id": "wealth-management",
+      "description": "Wealth management portfolio review",
+      "imageUrl": "https://picsum.photos/seed/wealth2/800/500",
+      "imageHint": "wealth management"
+    },
+    {
+      "id": "analytics-view",
+      "description": "Professional financial analytics and charts",
+      "imageUrl": "https://picsum.photos/seed/data4/800/500",
+      "imageHint": "financial data"
     }
   ]
 }
