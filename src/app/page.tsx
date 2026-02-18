@@ -50,7 +50,9 @@ export default function Home() {
   }, [])
 
   const scrollToSection = (ref: React.RefObject<HTMLElement | null>) => {
-    ref.current?.scrollIntoView({ behavior: 'smooth' })
+    if (ref.current) {
+      ref.current.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   const calculationResult = useMemo<CalculationResult>(() => {
@@ -117,7 +119,7 @@ export default function Home() {
 
   if (!showApp) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-white" suppressHydrationWarning>
         {/* Navigation */}
         <nav className="container mx-auto px-6 py-6 flex justify-between items-center sticky top-0 bg-white/80 backdrop-blur-md z-50 border-b">
           <div className="flex items-center gap-2">
@@ -127,9 +129,9 @@ export default function Home() {
             <span className="text-2xl font-black tracking-tighter text-primary">StructPro</span>
           </div>
           <div className="hidden md:flex items-center gap-8 text-sm font-bold text-muted-foreground uppercase tracking-wider">
-            <span onClick={() => scrollToSection(solutionsRef)} className="cursor-pointer hover:text-primary transition-colors">Solutions</span>
-            <span onClick={() => scrollToSection(indiaMarketRef)} className="cursor-pointer hover:text-primary transition-colors">Indian Market</span>
-            <span onClick={() => scrollToSection(ucpLogicRef)} className="cursor-pointer hover:text-primary transition-colors">UCP Logic</span>
+            <button onClick={() => scrollToSection(solutionsRef)} className="cursor-pointer hover:text-primary transition-colors bg-transparent border-none p-0 outline-none">Solutions</button>
+            <button onClick={() => scrollToSection(indiaMarketRef)} className="cursor-pointer hover:text-primary transition-colors bg-transparent border-none p-0 outline-none">Indian Market</button>
+            <button onClick={() => scrollToSection(ucpLogicRef)} className="cursor-pointer hover:text-primary transition-colors bg-transparent border-none p-0 outline-none">UCP Logic</button>
             <Button onClick={() => setShowApp(true)} className="bg-primary hover:bg-primary/90 rounded-full px-6">
               Launch App
             </Button>
@@ -164,7 +166,9 @@ export default function Home() {
                 data-ai-hint={heroImage.imageHint}
                 priority
               />
-            ) : null}
+            ) : (
+              <div className="w-full h-full bg-zinc-200 animate-pulse" />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur p-6 rounded-2xl shadow-lg border border-white/50">
               <div className="flex items-center justify-between">
@@ -217,7 +221,9 @@ export default function Home() {
                    className="object-cover"
                    data-ai-hint={indiaImage.imageHint}
                  />
-               ) : null}
+               ) : (
+                 <div className="w-full h-full bg-zinc-200 animate-pulse" />
+               )}
                <div className="absolute inset-0 bg-blue-900/10" />
             </div>
             <div className="space-y-6">
