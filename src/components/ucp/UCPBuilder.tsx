@@ -44,7 +44,7 @@ export function UCPBuilder() {
             UCP Builder (Low-Code Orchestrator)
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Simulating FinIQ's User Configured Products (UCP) toolkit for structured product design.
+            Simulating a professional User Configured Products (UCP) toolkit for structured product design.
           </p>
         </div>
         
@@ -69,7 +69,7 @@ export function UCPBuilder() {
               </TooltipTrigger>
               <TooltipContent className="max-w-[300px] p-4">
                 <p className="text-xs leading-relaxed">
-                  This simulates FinIQ's UCP (User Configured Products) low-code toolkit—configure products without coding, just like investment banks do on the Orchestrator platform.
+                  This simulates a professional UCP (User Configured Products) low-code toolkit—configure products without coding, just like investment banks do on modern orchestration platforms.
                 </p>
               </TooltipContent>
             </Tooltip>
