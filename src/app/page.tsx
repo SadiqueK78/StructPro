@@ -234,7 +234,7 @@ export default function Home() {
               </p>
               <ul className="space-y-4">
                 {[
-                  "Support for INR Denominated Assets",
+                  "Support for INR Denomies Assets",
                   "Conditional Capital Protection Logic",
                   "Automated Observation & Redemption Alerts",
                   "High-Fidelity PDF Exporting"
