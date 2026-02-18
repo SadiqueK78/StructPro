@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react"
+import React, { useState, useEffect } from "react"
 import { ProductConfig } from "@/lib/types"
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
@@ -12,6 +12,12 @@ interface RecentConfigsProps {
 }
 
 export function RecentConfigs({ configs, onSelect }: RecentConfigsProps) {
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
   if (configs.length === 0) return null
 
   return (
@@ -39,7 +45,7 @@ export function RecentConfigs({ configs, onSelect }: RecentConfigsProps) {
               <TableRow key={item.id} className="cursor-pointer hover:bg-muted/30 transition-colors" onClick={() => onSelect(item)}>
                 <TableCell className="text-muted-foreground text-xs flex items-center gap-2">
                   <Clock className="w-3 h-3" />
-                  {new Date(item.timestamp).toLocaleString()}
+                  {mounted ? new Date(item.timestamp).toLocaleString() : "Loading..."}
                 </TableCell>
                 <TableCell className="font-medium">
                   <Badge variant="outline" className="font-semibold text-primary border-primary/20">
