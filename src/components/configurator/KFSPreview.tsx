@@ -1,7 +1,6 @@
-
 "use client"
 
-import React from "react"
+import React, { useState, useEffect } from "react"
 import { ProductConfig } from "@/lib/types"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
@@ -16,9 +15,15 @@ interface KFSPreviewProps {
 }
 
 export function KFSPreview({ config, isOpen, onClose }: KFSPreviewProps) {
-  const today = new Date()
+  // Use state for today's date to avoid hydration mismatch
+  const [today, setToday] = useState<Date | null>(null)
+
+  useEffect(() => {
+    setToday(new Date())
+  }, [isOpen])
   
   const getMaturityDate = (tenor: string) => {
+    if (!today) return "..."
     const date = new Date(today)
     if (tenor === "6 months") date.setMonth(date.getMonth() + 6)
     else if (tenor === "1 year") date.setFullYear(date.getFullYear() + 1)
@@ -106,7 +111,7 @@ export function KFSPreview({ config, isOpen, onClose }: KFSPreviewProps) {
               <TableBody>
                 <TableRow>
                   <TableCell className="font-bold">Pricing Date</TableCell>
-                  <TableCell>{today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</TableCell>
+                  <TableCell>{today ? today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : "..."}</TableCell>
                   <TableCell className="text-xs italic text-zinc-500">Initial strike price observation</TableCell>
                 </TableRow>
                 <TableRow>

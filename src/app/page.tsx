@@ -7,9 +7,10 @@ import { RecentConfigs } from "@/components/configurator/RecentConfigs"
 import { ProductConfig, CalculationResult } from "@/lib/types"
 import { Layers } from "lucide-react"
 
+// Use a fixed timestamp for the initial server render to avoid hydration mismatch
 const DEFAULT_CONFIG: ProductConfig = {
   id: "initial",
-  timestamp: Date.now(),
+  timestamp: 1714521600000, 
   productType: "Autocallable Note",
   underlyingAsset: "Apple (AAPL)",
   tenor: "1 year",
