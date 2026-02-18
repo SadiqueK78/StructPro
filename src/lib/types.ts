@@ -12,3 +12,21 @@ export interface ProductConfig {
   couponRate: number;
   notionalAmount: number;
 }
+
+export interface PayoffScenario {
+  name: string;
+  payout: number;
+  return: number;
+  status: 'favorable' | 'unfavorable' | 'neutral';
+}
+
+export interface CalculationResult {
+  estimatedPayout: number;
+  totalReturn: number;
+  scenarios: PayoffScenario[];
+  riskIndicators: {
+    capitalProtection: string;
+    participationRate: string;
+    barrierLevel: string;
+  };
+}
