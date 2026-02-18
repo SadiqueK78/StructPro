@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect } from "react"
@@ -15,11 +16,12 @@ interface KFSPreviewProps {
 }
 
 export function KFSPreview({ config, isOpen, onClose }: KFSPreviewProps) {
-  // Use state for today's date to avoid hydration mismatch
   const [today, setToday] = useState<Date | null>(null)
 
   useEffect(() => {
-    setToday(new Date())
+    if (isOpen) {
+      setToday(new Date())
+    }
   }, [isOpen])
   
   const getMaturityDate = (tenor: string) => {
@@ -46,6 +48,10 @@ export function KFSPreview({ config, isOpen, onClose }: KFSPreviewProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto p-0 border-none bg-zinc-100">
+        <DialogHeader className="sr-only">
+          <DialogTitle>Key Fact Sheet Preview - {config.underlyingAsset}</DialogTitle>
+        </DialogHeader>
+        
         <div className="bg-white m-8 p-12 shadow-2xl min-h-[1000px] flex flex-col font-serif print:m-0 print:shadow-none print:p-8" id="kfs-document">
           {/* Header */}
           <div className="flex justify-between items-start border-b-4 border-primary pb-6 mb-8">
