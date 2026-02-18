@@ -7,7 +7,7 @@ import { PreviewPanel } from "@/components/configurator/PreviewPanel"
 import { RecentConfigs } from "@/components/configurator/RecentConfigs"
 import { UCPBuilder } from "@/components/ucp/UCPBuilder"
 import { ProductConfig, CalculationResult } from "@/lib/types"
-import { Layers, Zap, PenTool, TrendingUp, ShieldCheck, PieChart, ArrowRight, BarChart4, IndianRupee } from "lucide-react"
+import { Layers, Zap, PenTool, TrendingUp, ShieldCheck, ArrowRight, IndianRupee } from "lucide-react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
@@ -58,7 +58,6 @@ export default function Home() {
     const tenorMultiplier = tenor === "6 months" ? 0.5 : tenor === "1 year" ? 1 : tenor === "2 years" ? 2 : 3
     
     let scenarios = []
-    let estimatedPayout = notionalAmount
     let totalReturn = couponRate * tenorMultiplier
 
     if (productType === "Autocallable Note") {
@@ -67,7 +66,6 @@ export default function Home() {
         { name: "Neutral (Par)", payout: notionalAmount, return: 0, status: 'neutral' as const },
         { name: "Bearish (Knock-in)", payout: notionalAmount * (barrierKI / 100), return: -(100 - barrierKI), status: 'unfavorable' as const }
       ]
-      estimatedPayout = scenarios[0].payout
     } else if (productType === "Accumulator") {
       const discount = 10
       scenarios = [
@@ -75,21 +73,20 @@ export default function Home() {
         { name: "Price < Strike", payout: notionalAmount, return: 0, status: 'neutral' as const },
         { name: "Knock-out", payout: notionalAmount * (1 + discount / 100), return: discount, status: 'favorable' as const }
       ]
-      estimatedPayout = notionalAmount * (1 + discount / 100)
     } else if (productType === "Fixed-Coupon Note (FCN)") {
       const fixedReturn = (couponRate / 12) * (tenorMultiplier * 12)
       scenarios = [
         { name: "Above Barrier", payout: notionalAmount * (1 + fixedReturn / 100), return: fixedReturn, status: 'favorable' as const },
         { name: "Below Barrier", payout: notionalAmount * (barrierKI / 100), return: -(100 - barrierKI) + fixedReturn, status: 'unfavorable' as const }
       ]
-      estimatedPayout = scenarios[0].payout
     } else {
       scenarios = [
         { name: "High Case", payout: notionalAmount * 1.15, return: 15, status: 'favorable' as const },
         { name: "Low Case", payout: notionalAmount * 0.85, return: -15, status: 'unfavorable' as const }
       ]
-      estimatedPayout = notionalAmount * 1.05
     }
+
+    const estimatedPayout = scenarios[0]?.payout || notionalAmount
 
     return {
       estimatedPayout,
@@ -122,7 +119,7 @@ export default function Home() {
     return (
       <div className="min-h-screen bg-white">
         {/* Navigation */}
-        <nav className="container mx-auto px-6 py-6 flex justify-between items-center sticky top-0 bg-white/80 backdrop-blur-md z-50">
+        <nav className="container mx-auto px-6 py-6 flex justify-between items-center sticky top-0 bg-white/80 backdrop-blur-md z-50 border-b">
           <div className="flex items-center gap-2">
             <div className="bg-primary p-1.5 rounded-lg">
               <Layers className="w-6 h-6 text-white" />
@@ -149,18 +146,15 @@ export default function Home() {
               Orchestrate the <span className="text-accent underline decoration-blue-200">Future</span> of Structured Wealth.
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed max-w-lg">
-              StructPro provides high-net-worth investors and wealth managers in India with institutional-grade tools to model, simulate, and generate structured notes with zero-code UCP orchestration.
+              StructPro provides high-net-worth investors and wealth managers in India with institutional-grade tools to model, simulate, and generate structured notes with zero-code orchestration.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button onClick={() => setShowApp(true)} size="lg" className="h-16 px-10 text-lg font-bold rounded-xl gap-2 bg-primary">
                 Enter Configurator <ArrowRight className="w-5 h-5" />
               </Button>
-              <Button variant="outline" size="lg" className="h-16 px-10 text-lg font-bold rounded-xl border-2">
-                View Whitepaper
-              </Button>
             </div>
           </div>
-          <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-muted/20">
+          <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-muted/20 bg-muted">
             {heroImage ? (
               <Image 
                 src={heroImage.imageUrl} 
@@ -170,9 +164,7 @@ export default function Home() {
                 data-ai-hint={heroImage.imageHint}
                 priority
               />
-            ) : (
-              <div className="w-full h-full bg-muted animate-pulse" />
-            )}
+            ) : null}
             <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur p-6 rounded-2xl shadow-lg border border-white/50">
               <div className="flex items-center justify-between">
@@ -199,7 +191,7 @@ export default function Home() {
               {[
                 { icon: <TrendingUp className="w-8 h-8" />, title: "Real-time Yield Modeling", desc: "Instantly simulate payoffs for Autocallables, FCNs, and Accumulators based on Nifty 50 volatility." },
                 { icon: <ShieldCheck className="w-8 h-8" />, title: "Automated Compliance", desc: "Generate SEBI-compliant Key Fact Sheets (KFS) in seconds, ensuring complete transparency for your clients." },
-                { icon: <Zap className="w-8 h-8" />, title: "Low-Code UCP Builder", desc: "Assemble complex financial instruments using a visual toolkit. No development cycles required." }
+                { icon: <Zap className="w-8 h-8" />, title: "Low-Code Builder", desc: "Assemble complex financial instruments using a visual toolkit. No development cycles required." }
               ].map((feature, i) => (
                 <div key={i} className="bg-white p-8 rounded-2xl border shadow-sm hover:shadow-xl transition-all hover:-translate-y-1">
                   <div className="bg-primary/5 w-16 h-16 rounded-xl flex items-center justify-center text-primary mb-6">
@@ -213,10 +205,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Detailed context section */}
+        {/* Indian Market Section */}
         <section ref={indiaMarketRef} className="container mx-auto px-6 py-24 scroll-mt-24">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <div className="relative aspect-square rounded-3xl overflow-hidden shadow-xl">
+            <div className="relative aspect-square rounded-3xl overflow-hidden shadow-xl bg-muted">
                {indiaImage ? (
                  <Image 
                    src={indiaImage.imageUrl} 
@@ -225,9 +217,7 @@ export default function Home() {
                    className="object-cover"
                    data-ai-hint={indiaImage.imageHint}
                  />
-               ) : (
-                 <div className="w-full h-full bg-muted animate-pulse" />
-               )}
+               ) : null}
                <div className="absolute inset-0 bg-blue-900/10" />
             </div>
             <div className="space-y-6">
@@ -248,30 +238,35 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <div ref={ucpLogicRef} className="pt-6 scroll-mt-24">
-                <Button onClick={() => setShowApp(true)} className="h-14 px-8 font-bold text-lg rounded-xl">
-                  Explore the Toolkit
-                </Button>
-              </div>
             </div>
           </div>
         </section>
 
-        <footer className="bg-primary text-white py-20 mt-20">
+        {/* UCP Logic Section */}
+        <section ref={ucpLogicRef} className="bg-primary text-white py-24 scroll-mt-24">
+           <div className="container mx-auto px-6 text-center">
+             <h2 className="text-5xl font-black mb-8">Visual Logic Orchestration</h2>
+             <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto mb-12">
+               Move from paper terms to digital execution in minutes. Our builder interface allows for precise configuration of knock-in barriers, autocall levels, and coupon triggers.
+             </p>
+             <Button onClick={() => setShowApp(true)} size="lg" variant="secondary" className="h-16 px-10 text-lg font-bold rounded-xl">
+               Try the Builder
+             </Button>
+           </div>
+        </section>
+
+        <footer className="bg-zinc-950 text-white py-20">
           <div className="container mx-auto px-6 text-center">
             <div className="flex items-center justify-center gap-2 mb-8">
               <Layers className="w-8 h-8" />
               <span className="text-3xl font-black tracking-tighter">StructPro</span>
             </div>
-            <p className="text-primary-foreground/60 max-w-md mx-auto mb-12">
-              The professional choice for structured product configuration in the Indian subcontinent.
-            </p>
-            <div className="flex justify-center gap-12 text-sm font-bold uppercase tracking-widest text-primary-foreground/40">
+            <div className="flex justify-center gap-12 text-sm font-bold uppercase tracking-widest text-zinc-500">
               <span className="hover:text-white cursor-pointer">Security</span>
               <span className="hover:text-white cursor-pointer">Legal</span>
               <span className="hover:text-white cursor-pointer">Contact</span>
             </div>
-            <div className="mt-16 text-xs text-primary-foreground/20">
+            <div className="mt-16 text-xs text-zinc-700">
               © 2024 StructPro Solutions India Pvt. Ltd. All rights reserved.
             </div>
           </div>
