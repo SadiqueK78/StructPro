@@ -6,6 +6,18 @@
       "description": "Structured product key fact sheet document preview",
       "imageUrl": "https://picsum.photos/seed/finance1/400/600",
       "imageHint": "finance document"
+    },
+    {
+      "id": "hero-fintech",
+      "description": "Modern fintech dashboard and wealth management visual",
+      "imageUrl": "https://picsum.photos/seed/wealth7/1200/600",
+      "imageHint": "fintech dashboard"
+    },
+    {
+      "id": "india-finance",
+      "description": "Indian stock market and growth visualization",
+      "imageUrl": "https://picsum.photos/seed/mumbai/800/400",
+      "imageHint": "stock market"
     }
   ]
 }
