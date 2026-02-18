@@ -177,9 +177,6 @@ export default function Home() {
             <Layers className="w-5 h-5 text-muted-foreground" />
             <span className="font-bold text-muted-foreground">StructPro</span>
           </div>
-          <p className="text-sm text-muted-foreground max-w-md mx-auto">
-            Demonstrating FinIQ's professional suite for investment banks to structure and orchestrate complex financial instruments.
-          </p>
           <div className="mt-6 flex justify-center gap-6 text-xs font-semibold text-muted-foreground/60 uppercase tracking-widest">
             <span>© 2024 StructPro Solutions</span>
             <span className="cursor-pointer hover:text-primary transition-colors">Compliance</span>
