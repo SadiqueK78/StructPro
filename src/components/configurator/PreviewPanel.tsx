@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState } from "react"
@@ -24,6 +23,12 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
   const [isKFSOpen, setIsKFSOpen] = useState(false)
   const factSheetImage = PlaceHolderImages.find(img => img.id === "fact-sheet-preview")
 
+  const inrFormatter = new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  })
+
   return (
     <div className={cn("flex flex-col gap-6 transition-opacity duration-300", isLoading && "opacity-50 pointer-events-none")}>
       <Card className="border-none shadow-sm overflow-hidden">
@@ -48,7 +53,7 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
             <div className="text-left md:text-right bg-muted/50 p-3 rounded-lg border border-border">
               <p className="text-xs text-muted-foreground font-bold uppercase">Estimated Payout</p>
               <p className="text-2xl font-black text-primary">
-                USD {new Intl.NumberFormat().format(result.estimatedPayout)}
+                {inrFormatter.format(result.estimatedPayout)}
               </p>
               <p className={cn(
                 "text-xs font-bold",
@@ -74,7 +79,7 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
                     <RechartsTooltip 
                       cursor={{ fill: 'transparent' }}
                       contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                      formatter={(value: number) => [`USD ${new Intl.NumberFormat().format(value)}`, 'Payout']}
+                      formatter={(value: number) => [inrFormatter.format(value), 'Payout']}
                     />
                     <Bar dataKey="payout" radius={[4, 4, 0, 0]}>
                       {result.scenarios.map((entry, index) => (
@@ -145,7 +150,7 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
                 </TableRow>
                 <TableRow>
                   <TableCell className="text-[10px] font-medium text-muted-foreground py-2 px-1">Notional</TableCell>
-                  <TableCell className="text-right text-[10px] py-2 px-1 font-bold">USD {new Intl.NumberFormat().format(config.notionalAmount)}</TableCell>
+                  <TableCell className="text-right text-[10px] py-2 px-1 font-bold">{inrFormatter.format(config.notionalAmount)}</TableCell>
                 </TableRow>
               </TableBody>
             </Table>
@@ -185,12 +190,14 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
           variant="outline" 
           className="flex-1 h-12 text-sm font-bold border-primary text-primary hover:bg-primary/5 gap-2"
           onClick={() => setIsKFSOpen(true)}
+          suppressHydrationWarning
         >
           <FileText className="w-4 h-4" />
           Generate Key Fact Sheet PDF
         </Button>
         <Button 
           className="flex-1 h-12 text-sm font-bold gap-2"
+          suppressHydrationWarning
         >
           <FileDown className="w-4 h-4" />
           Export Model Data (CSV)
@@ -202,7 +209,7 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
         <div>
           <p className="text-xs font-bold text-amber-800 uppercase tracking-wide">Risk Disclosure</p>
           <p className="text-[10px] text-amber-700 leading-relaxed mt-1">
-            Structured products involve significant risks. Investors may lose some or all of their principal investment if the underlying asset price breaches the barrier level. These products are intended for professional investors with appropriate risk tolerance.
+            Structured products involve significant risks. Investors may lose some or all of their principal investment if the underlying asset price breaches the barrier level. These products are intended for Indian professional investors with appropriate risk tolerance as per SEBI guidelines.
           </p>
         </div>
       </div>

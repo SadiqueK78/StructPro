@@ -14,11 +14,11 @@ const DEFAULT_CONFIG: ProductConfig = {
   id: "initial",
   timestamp: 1714521600000, 
   productType: "Autocallable Note",
-  underlyingAsset: "Apple (AAPL)",
+  underlyingAsset: "Reliance Industries (RELIANCE)",
   tenor: "1 year",
   barrierKI: 80,
   couponRate: 8.5,
-  notionalAmount: 1000000,
+  notionalAmount: 10000000, // 1 Crore default
 }
 
 export default function Home() {
@@ -114,7 +114,7 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-4">
             <div className="h-8 w-8 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center font-bold text-xs">
-              JD
+              AD
             </div>
           </div>
         </div>

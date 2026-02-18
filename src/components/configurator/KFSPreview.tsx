@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect } from "react"
@@ -31,7 +30,7 @@ export function KFSPreview({ config, isOpen, onClose }: KFSPreviewProps) {
     else if (tenor === "1 year") date.setFullYear(date.getFullYear() + 1)
     else if (tenor === "2 years") date.setFullYear(date.getFullYear() + 2)
     else if (tenor === "3 years") date.setFullYear(date.getFullYear() + 3)
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+    return date.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })
   }
 
   const getObservationFrequency = () => {
@@ -44,6 +43,12 @@ export function KFSPreview({ config, isOpen, onClose }: KFSPreviewProps) {
   const handlePrint = () => {
     window.print()
   }
+
+  const inrFormatter = new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  })
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -61,12 +66,12 @@ export function KFSPreview({ config, isOpen, onClose }: KFSPreviewProps) {
               </div>
               <div>
                 <h1 className="text-3xl font-black tracking-tighter text-primary leading-none">StructPro</h1>
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Investment Solutions</p>
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Indian Investment Solutions</p>
               </div>
             </div>
             <div className="text-right">
               <h2 className="text-2xl font-black text-zinc-800 uppercase tracking-tight">Key Facts Sheet</h2>
-              <p className="text-sm text-zinc-500 font-medium italic">Confidential Draft for Professional Investors</p>
+              <p className="text-sm text-zinc-500 font-medium italic">Confidential Draft for HNI Investors (India)</p>
             </div>
           </div>
 
@@ -85,7 +90,7 @@ export function KFSPreview({ config, isOpen, onClose }: KFSPreviewProps) {
                 </div>
                 <div>
                   <label className="text-[10px] uppercase font-bold text-zinc-400 block mb-1">Issuer</label>
-                  <p className="text-base font-semibold text-zinc-800 border-b pb-1">Sample Investment Bank (S&P: AA-)</p>
+                  <p className="text-base font-semibold text-zinc-800 border-b pb-1">Indian Investment Bank Ltd. (CRISIL: AAA)</p>
                 </div>
               </div>
               <div className="space-y-4">
@@ -95,7 +100,7 @@ export function KFSPreview({ config, isOpen, onClose }: KFSPreviewProps) {
                 </div>
                 <div>
                   <label className="text-[10px] uppercase font-bold text-zinc-400 block mb-1">Notional Amount</label>
-                  <p className="text-base font-bold text-zinc-900 border-b pb-1">USD {new Intl.NumberFormat().format(config.notionalAmount)}</p>
+                  <p className="text-base font-bold text-zinc-900 border-b pb-1">{inrFormatter.format(config.notionalAmount)}</p>
                 </div>
               </div>
             </div>
@@ -117,7 +122,7 @@ export function KFSPreview({ config, isOpen, onClose }: KFSPreviewProps) {
               <TableBody>
                 <TableRow>
                   <TableCell className="font-bold">Pricing Date</TableCell>
-                  <TableCell>{today ? today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : "..."}</TableCell>
+                  <TableCell>{today ? today.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }) : "..."}</TableCell>
                   <TableCell className="text-xs italic text-zinc-500">Initial strike price observation</TableCell>
                 </TableRow>
                 <TableRow>
@@ -194,28 +199,28 @@ export function KFSPreview({ config, isOpen, onClose }: KFSPreviewProps) {
               ))}
             </div>
             <p className="text-[10px] text-center mt-8 text-zinc-500 italic">
-              Risk Rating 6: HIGH RISK. This product is sensitive to market volatility and may result in partial or total loss of capital.
+              Risk Rating 6: HIGH RISK. This product is sensitive to Indian equity market volatility and may result in partial or total loss of capital.
             </p>
           </div>
 
           {/* Footer Disclaimer */}
           <div className="mt-auto pt-8 border-t border-zinc-200">
             <p className="text-[9px] text-zinc-400 leading-normal text-justify">
-              <strong>DISCLAIMER:</strong> This Key Facts Sheet is for information purposes only and does not constitute an offer, recommendation or solicitation of an offer to purchase any investment product or enter into any transaction. Structured products are complex financial instruments and involve a high degree of risk. Investors should not invest in this product unless they fully understand and are willing to assume the risks associated with it. Past performance is not indicative of future results. Please refer to the full Offering Memorandum and Term Sheet for complete details and risk disclosures.
+              <strong>DISCLAIMER:</strong> This Key Facts Sheet is for information purposes only and does not constitute an offer, recommendation or solicitation to buy or sell any security. Structured products are complex and involve a high degree of risk. Investors should consult their tax and financial advisors before investing. Past performance of {config.underlyingAsset} is not indicative of future results. Please refer to SEBI risk disclosures for equity derivatives.
             </p>
             <div className="flex justify-between items-center mt-4">
-              <span className="text-[8px] font-bold text-zinc-300 uppercase tracking-widest">Document Ref: SP-{config.id.substring(0,8).toUpperCase()}</span>
-              <span className="text-[8px] font-bold text-zinc-300">Generated by StructPro Solutions v1.2</span>
+              <span className="text-[8px] font-bold text-zinc-300 uppercase tracking-widest">Document Ref: SP-IN-{config.id.substring(0,8).toUpperCase()}</span>
+              <span className="text-[8px] font-bold text-zinc-300">Generated by StructPro Solutions India v1.2</span>
             </div>
           </div>
         </div>
 
         <DialogFooter className="p-6 bg-white border-t flex gap-3 justify-end sticky bottom-0">
-          <Button variant="outline" onClick={handlePrint} className="flex gap-2">
+          <Button variant="outline" onClick={handlePrint} className="flex gap-2" suppressHydrationWarning>
             <Printer className="w-4 h-4" />
             Print to PDF
           </Button>
-          <Button onClick={onClose} className="bg-primary hover:bg-primary/90">
+          <Button onClick={onClose} className="bg-primary hover:bg-primary/90" suppressHydrationWarning>
             <Download className="w-4 h-4 mr-2" />
             Download (Mock)
           </Button>
