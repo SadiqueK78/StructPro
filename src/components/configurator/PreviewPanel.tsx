@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import Image from "next/image"
 import { ProductConfig, CalculationResult } from "@/lib/types"
 import { PayoffChart } from "./PayoffChart"
@@ -21,7 +21,12 @@ interface PreviewPanelProps {
 
 export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
   const [isKFSOpen, setIsKFSOpen] = useState(false)
+  const [isMounted, setIsMounted] = useState(false)
   const factSheetImage = PlaceHolderImages.find(img => img.id === "fact-sheet-preview")
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
 
   const inrFormatter = new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -29,7 +34,6 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
     maximumFractionDigits: 0,
   })
 
-  // Format currency for axis labels (shorter version)
   const formatAxisCurrency = (value: number) => {
     if (value >= 10000000) return `₹${(value / 10000000).toFixed(1)}Cr`
     if (value >= 100000) return `₹${(value / 100000).toFixed(1)}L`
@@ -78,37 +82,41 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
                 Performance Scenarios
               </p>
               <div className="h-[280px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart 
-                    data={result.scenarios} 
-                    margin={{ top: 10, right: 10, left: 40, bottom: 20 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.1} />
-                    <XAxis 
-                      dataKey="name" 
-                      tick={{ fontSize: 10, fontWeight: 'bold' }}
-                      padding={{ left: 10, right: 10 }}
-                    />
-                    <YAxis 
-                      tick={{ fontSize: 10 }} 
-                      tickFormatter={formatAxisCurrency}
-                      width={45}
-                    />
-                    <RechartsTooltip 
-                      cursor={{ fill: 'transparent' }}
-                      contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                      formatter={(value: number) => [inrFormatter.format(value), 'Payout']}
-                    />
-                    <Bar dataKey="payout" radius={[4, 4, 0, 0]}>
-                      {result.scenarios.map((entry, index) => (
-                        <Cell 
-                          key={`cell-${index}`} 
-                          fill={entry.status === 'favorable' ? '#16a34a' : entry.status === 'unfavorable' ? '#dc2626' : '#64748b'} 
-                        />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
+                {isMounted ? (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart 
+                      data={result.scenarios} 
+                      margin={{ top: 10, right: 10, left: 40, bottom: 20 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.1} />
+                      <XAxis 
+                        dataKey="name" 
+                        tick={{ fontSize: 10, fontWeight: 'bold' }}
+                        padding={{ left: 10, right: 10 }}
+                      />
+                      <YAxis 
+                        tick={{ fontSize: 10 }} 
+                        tickFormatter={formatAxisCurrency}
+                        width={45}
+                      />
+                      <RechartsTooltip 
+                        cursor={{ fill: 'transparent' }}
+                        contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+                        formatter={(value: number) => [inrFormatter.format(value), 'Payout']}
+                      />
+                      <Bar dataKey="payout" radius={[4, 4, 0, 0]}>
+                        {result.scenarios.map((entry, index) => (
+                          <Cell 
+                            key={`cell-${index}`} 
+                            fill={entry.status === 'favorable' ? '#16a34a' : entry.status === 'unfavorable' ? '#dc2626' : '#64748b'} 
+                          />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <div className="w-full h-full bg-muted animate-pulse rounded-lg" />
+                )}
               </div>
             </div>
             <div className="space-y-4">
@@ -208,14 +216,12 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
           variant="outline" 
           className="flex-1 h-12 text-sm font-bold border-primary text-primary hover:bg-primary/5 gap-2"
           onClick={() => setIsKFSOpen(true)}
-          suppressHydrationWarning
         >
           <FileText className="w-4 h-4" />
           Generate Key Fact Sheet PDF
         </Button>
         <Button 
           className="flex-1 h-12 text-sm font-bold gap-2"
-          suppressHydrationWarning
         >
           <FileDown className="w-4 h-4" />
           Export Model Data (CSV)
