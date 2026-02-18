@@ -51,7 +51,7 @@ export function PayoffChart({ config }: PayoffChartProps) {
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart 
           data={data} 
-          margin={{ top: 20, right: 30, left: 10, bottom: 25 }}
+          margin={{ top: 20, right: 30, left: 30, bottom: 40 }}
         >
           <defs>
             <linearGradient id="colorPayoff" x1="0" y1="0" x2="0" y2="1">
@@ -62,14 +62,14 @@ export function PayoffChart({ config }: PayoffChartProps) {
           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted-foreground))" opacity={0.1} />
           <XAxis 
             dataKey="price" 
-            label={{ value: 'Underlying Price (%)', position: 'bottom', offset: 10, fontSize: 10, fontWeight: 700 }} 
+            label={{ value: 'Underlying Price (%)', position: 'bottom', offset: 20, fontSize: 10, fontWeight: 700 }} 
             tick={{ fontSize: 10 }}
             padding={{ left: 10, right: 10 }}
           />
           <YAxis 
             label={{ value: 'Return (%)', angle: -90, position: 'insideLeft', offset: 0, fontSize: 10, fontWeight: 700 }} 
             tick={{ fontSize: 10 }}
-            width={40}
+            width={45}
           />
           <Tooltip 
             contentStyle={{ backgroundColor: 'white', borderRadius: '8px', border: '1px solid #e2e8f0' }}

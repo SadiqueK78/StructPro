@@ -29,6 +29,13 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
     maximumFractionDigits: 0,
   })
 
+  // Format currency for axis labels (shorter version)
+  const formatAxisCurrency = (value: number) => {
+    if (value >= 10000000) return `₹${(value / 10000000).toFixed(1)}Cr`
+    if (value >= 100000) return `₹${(value / 100000).toFixed(1)}L`
+    return `₹${value}`
+  }
+
   return (
     <div className={cn("flex flex-col gap-6 transition-opacity duration-300", isLoading && "opacity-50 pointer-events-none")}>
       <Card className="border-none shadow-sm overflow-hidden">
@@ -70,12 +77,23 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
                 <Activity className="w-4 h-4" />
                 Performance Scenarios
               </p>
-              <div className="h-[240px] w-full">
+              <div className="h-[280px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={result.scenarios} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <BarChart 
+                    data={result.scenarios} 
+                    margin={{ top: 10, right: 10, left: 40, bottom: 20 }}
+                  >
                     <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.1} />
-                    <XAxis dataKey="name" tick={{ fontSize: 10, fontWeight: 'bold' }} />
-                    <YAxis tick={{ fontSize: 10 }} />
+                    <XAxis 
+                      dataKey="name" 
+                      tick={{ fontSize: 10, fontWeight: 'bold' }}
+                      padding={{ left: 10, right: 10 }}
+                    />
+                    <YAxis 
+                      tick={{ fontSize: 10 }} 
+                      tickFormatter={formatAxisCurrency}
+                      width={45}
+                    />
                     <RechartsTooltip 
                       cursor={{ fill: 'transparent' }}
                       contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
