@@ -1,15 +1,18 @@
+
 "use client"
 
-import React from "react"
+import React, { useState } from "react"
 import Image from "next/image"
 import { ProductConfig, CalculationResult } from "@/lib/types"
 import { PayoffChart } from "./PayoffChart"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table"
-import { TrendingUp, FileText, BarChart3, AlertCircle, ShieldCheck, Activity, Target } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { TrendingUp, FileText, BarChart3, AlertCircle, ShieldCheck, Activity, Target, FileDown, Eye } from "lucide-react"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Cell } from "recharts"
 import { cn } from "@/lib/utils"
+import { KFSPreview } from "./KFSPreview"
 
 interface PreviewPanelProps {
   config: ProductConfig
@@ -18,6 +21,7 @@ interface PreviewPanelProps {
 }
 
 export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
+  const [isKFSOpen, setIsKFSOpen] = useState(false)
   const factSheetImage = PlaceHolderImages.find(img => img.id === "fact-sheet-preview")
 
   return (
@@ -156,7 +160,7 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
             </div>
           </CardHeader>
           <CardContent className="flex flex-col items-center justify-center pt-2">
-            <div className="relative w-full aspect-[4/3] rounded border overflow-hidden bg-muted group">
+            <div className="relative w-full aspect-[4/3] rounded border overflow-hidden bg-muted group cursor-pointer" onClick={() => setIsKFSOpen(true)}>
               {factSheetImage && (
                 <Image 
                   src={factSheetImage.imageUrl} 
@@ -166,14 +170,31 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
                   data-ai-hint={factSheetImage.imageHint}
                 />
               )}
-              <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
-                 <div className="bg-white/90 px-2 py-1 rounded shadow-lg text-[10px] font-black text-primary uppercase tracking-tighter">
-                   KFS PREVIEW
+              <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                 <div className="bg-white/90 px-3 py-2 rounded shadow-lg text-[10px] font-black text-primary flex items-center gap-2 uppercase tracking-tighter">
+                   <Eye className="w-3 h-3" /> Preview Document
                  </div>
               </div>
             </div>
           </CardContent>
         </Card>
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-4">
+        <Button 
+          variant="outline" 
+          className="flex-1 h-12 text-sm font-bold border-primary text-primary hover:bg-primary/5 gap-2"
+          onClick={() => setIsKFSOpen(true)}
+        >
+          <FileText className="w-4 h-4" />
+          Generate Key Fact Sheet PDF
+        </Button>
+        <Button 
+          className="flex-1 h-12 text-sm font-bold gap-2"
+        >
+          <FileDown className="w-4 h-4" />
+          Export Model Data (CSV)
+        </Button>
       </div>
 
       <div className="bg-amber-50 border border-amber-200 p-4 rounded-lg flex gap-3 items-start">
@@ -185,6 +206,12 @@ export function PreviewPanel({ config, result, isLoading }: PreviewPanelProps) {
           </p>
         </div>
       </div>
+
+      <KFSPreview 
+        config={config} 
+        isOpen={isKFSOpen} 
+        onClose={() => setIsKFSOpen(false)} 
+      />
     </div>
   )
 }
