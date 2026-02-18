@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect, useMemo } from "react"
@@ -122,8 +123,8 @@ export default function Home() {
       </header>
 
       <main className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <section className="lg:col-span-4 sticky top-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
+          <section className="lg:col-span-4 lg:sticky lg:top-24 z-10">
             <ConfigPanel 
               config={currentConfig} 
               onUpdate={setCurrentConfig} 
@@ -131,7 +132,7 @@ export default function Home() {
             />
           </section>
 
-          <section className="lg:col-span-8">
+          <section className="lg:col-span-8 relative">
             <PreviewPanel 
               config={currentConfig} 
               result={calculationResult}
